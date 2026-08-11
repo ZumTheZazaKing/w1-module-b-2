@@ -90,7 +90,7 @@ for(let i = 0; i < 30; i++){
     }else{
         line.setAttribute('fill', "rgba(0,0,0,.1)")
     }
-    svg.prepend(line)
+    svg.insertBefore(line ,svg.children[1])
 }
 
 let activeTool = null
