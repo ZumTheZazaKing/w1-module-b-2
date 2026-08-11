@@ -1,4 +1,5 @@
 const colors = document.querySelectorAll('.color')
+const svgBg = document.querySelector('.svgBg')
 
 colors.forEach(color => {
     color.style.backgroundColor = color.getAttribute('data-color')
@@ -11,14 +12,14 @@ pitchColors.forEach(pColor => {
     pColor.addEventListener('click', (e) => {
         pitchColors.forEach(pC => pC.classList.remove('selected'))
         pitchColor = pColor.getAttribute('data-color')
-        svg.style.backgroundColor = pitchColor
+        svgBg.style.fill = pitchColor
         pColor.classList.add('selected')
     })
 })
 pitchColorPicker.addEventListener('input', e => {
     pitchColor = e.currentTarget.value
     pitchColors.forEach(pC => pC.classList.remove('selected'))
-    svg.style.backgroundColor = pitchColor
+    svgBg.style.fill = pitchColor
 })
 
 let homeColor = "#D4422C"
