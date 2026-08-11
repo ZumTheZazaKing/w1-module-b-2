@@ -1,1 +1,204 @@
-A simple vanilla project is working!
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Client Module</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="brand">
+            <img src="icons/logo.svg" width="50" alt="">
+            <h1>MATCHBOARD</h1>
+            <small>tactical dashboard</small>
+        </div>
+        <div class="controls">
+            <button>Clear</button>
+            <div>
+                <img src="icons/undo.svg" width="25" alt="">
+            </div>
+            <div>
+                <img src="icons/redo.svg" width="25" alt="">
+            </div>
+            <div>
+                <img src="icons/download.svg" width="25" alt="">
+            </div>
+            <div>
+                <img src="icons/export-image.svg" width="25" alt="">
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="toolbar">
+            <div class="move">
+                <img src="icons/move.svg" alt="">
+            </div>
+            <div class="erase">
+                <img src="icons/eraser.svg" width="25" alt="">
+            </div>
+            <hr>
+            <div class="cone">
+                <img src="icons/cone.svg" width="25" alt="">
+            </div>
+            <div class="text">
+                <img src="icons/text.svg" width="25" alt="">
+            </div>
+            <hr>
+            <div class="arrow">
+                <img src="icons/arrow.svg" width="25" alt="">
+            </div>
+            <div class="arrow-run">
+                <img src="icons/arrow-run.svg" width="25" alt="">
+            </div>
+            <div class="arrow-pass">
+                <img src="icons/arrow-pass.svg" width="25" alt="">
+            </div>
+            <div class="arrow-press">
+                <img src="icons/arrow-press.svg" width="25" alt="">
+            </div>
+            <div class="line">
+                <img src="icons/line.svg" width="25" alt="">
+            </div>
+            <div class="link">
+                <img src="icons/link.svg" width="25" alt="">
+            </div>
+            <div class="path-find">
+                <img src="icons/path-find.svg" width="25" alt="">
+            </div>
+            <hr>
+            <div class="zoom-in">
+                <img src="icons/zoom-in.svg" width="25" alt="">
+            </div>
+            <div class="zoom-out">
+                <img src="icons/zoom-out.svg" width="25" alt="">
+            </div>
+            <div class="theme" onclick="toggleTheme()">
+                <img src="icons/theme.svg" width="25" alt="">
+            </div>
+        </div>
+
+
+        <div class="canvas-area">
+            <svg viewBox="0 0 600 400" >
+                <rect x="15" y="15" width="570" height="370" stroke="white" fill="none"></rect>
+
+<!--                Small boxes at very end of each side -->
+                <rect x="-3" y="175" width="18" height="50" stroke="white" fill="none"></rect>
+                <rect x="585" y="175" width="18" height="50" stroke="white" fill="none"></rect>
+
+<!--                Big boxes after end-->
+                <rect x="15" y="137.5" width="35" height="125" stroke="white" fill="none"></rect>
+                <rect x="550" y="137.5" width="35" height="125" stroke="white" fill="none"></rect>
+
+<!--                line in middle-->
+                <line x1="300" y1="15" x2="300" y2="385" stroke="white"></line>
+
+<!--                big boxes-->
+                <rect x="15" y="75" width="105" height="250" stroke="white" fill="none"></rect>
+                <rect x="480" y="75" width="105" height="250" stroke="white" fill="none"></rect>
+
+<!--                circle in middle-->
+                <circle cx="300" cy="200" r="50" stroke="white" fill="none"></circle>
+
+<!--                two hemispheres-->
+<!--                <polygon points="120,150 150,25 150,75 200,0" stroke="white" fill="none"></polygon>-->
+                <path d="M 120,150 A 60,60 0 0,1 120,250 Z" fill="none" stroke="white" />
+                <path d="M 480,150 A 60,60 0 0,0 480,250 Z" fill="none" stroke="white" />
+
+<!--                tiny circles after boxes-->
+                <circle cx="85" cy="200" r="2" fill="white"></circle>
+                <circle cx="515" cy="200" r="2" fill="white"></circle>
+            </svg>
+            <div class="badge home">
+                <h3>HOME</h3>
+                <select class="home-formation">
+                    <option value="">Choose Formation</option>
+                    <option value="4-4-2">4-4-2</option>
+                    <option value="4-3-3">4-3-3</option>
+                    <option value="3-5-2">3-5-2</option>
+                    <option value="3-5-2">4-5-1</option>
+                    <option value="3-5-2">3-4-3</option>
+                    <option value="3-5-2">5-3-2</option>
+                </select>
+            </div>
+            <div class="badge away">
+                <h3>AWAY</h3>
+                <select class="away-formation">
+                    <option value="">Choose Formation</option>
+                    <option value="4-4-2">4-4-2</option>
+                    <option value="4-3-3">4-3-3</option>
+                    <option value="3-5-2">3-5-2</option>
+                    <option value="3-5-2">4-5-1</option>
+                    <option value="3-5-2">3-4-3</option>
+                    <option value="3-5-2">5-3-2</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="sidebar">
+            <section>
+                <div class="title">PITCH COLOR</div>
+                <div class="colors">
+                    <div class="color" data-color="#195433"></div>
+                    <div class="color" data-color="#744716"></div>
+                    <div class="color" data-color="#4142CF"></div>
+                </div>
+                <div class="selector">
+                    <input type="color">
+                </div>
+            </section>
+            <section>
+                <div class="title">SQUAD COLORS</div>
+                <div class="colors">
+                    <div class="color home" data-color="#D4422C"></div>
+                    <div class="color home" data-color="#DD9C10"></div>
+                    <div class="color home" data-color="#7F2F9E"></div>
+                </div>
+            </section>
+            <section>
+                <div class="title">AWAY COLORS</div>
+                <div class="colors">
+                    <div class="color away" data-color="#236DB2"></div>
+                    <div class="color away" data-color="#F95D9A"></div>
+                    <div class="color away" data-color="#0A9048"></div>
+                </div>
+            </section>
+            <section>
+                <div class="title">GOALKEEPER COLOR</div>
+                <div class="colors">
+                    <div class="color" data-color="#FF8F13"></div>
+                    <div class="color" data-color="#1A1A1A"></div>
+                </div>
+            </section>
+            <section class="team-roster">
+                <div class="title">TEAM ROSTER</div>
+                <div>
+                    <input type="radio" name="team" id="home" checked hidden>
+                    <input type="radio" name="team" id="away" hidden>
+                    <div class="tabs">
+                        <label for="home">
+                            <div class="home-tab">HOME</div>
+                        </label>
+                        <label for="away">
+                            <div class="away-tab">AWAY</div>
+                        </label>
+                    </div>
+                </div>
+            </section>
+            <section>
+                <div class="title">SELECTION</div>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        Tool: none - pick a tool to begin
+    </footer>
+
+    <script defer src="scripts.js"></script>
+</body>
+</html>

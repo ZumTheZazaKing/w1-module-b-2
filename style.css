@@ -1,0 +1,222 @@
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+body{
+    background-color: #0c1115;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+body.light{
+    background-color: #E8EAEE;
+}
+header{
+    background-color: #171F29;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px;
+    border-bottom: 1px solid #404040;
+}
+body.light header{
+    background-color: white;
+    color: black;
+}
+header .brand{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+header .brand small{
+    opacity: .4;
+}
+header .controls{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.controls div, .controls button{
+    padding: 10px 10px 5px;
+    border-radius: 10px;
+    background-color: #0c1115;
+    border: 1px solid #404040;
+    color: white;
+}
+body.light .controls div, body.light .controls button{
+    background-color: white;
+    color: black;
+}
+body.light .controls img{
+    filter:brightness(0);
+
+}
+footer{
+    border-top: 1px solid #404040;
+    padding: 10px;
+    text-align: center;
+    color: white;
+    font-weight: bold;
+    font-family: Consolas, sans-serif;
+    background-color: #171F29;
+    font-size: 1.5rem;
+}
+body.light footer{
+    background-color: #E8EAEE;
+    color: black;
+}
+main{
+    flex-grow: 1;
+    overflow: auto;
+    display: flex;
+}
+.canvas-area{
+    flex-grow: 1;
+}
+.toolbar{
+    padding: 5px;
+    background-color: #171F29;
+    border-right: 1px solid #404040;
+    display: flex;
+    flex-direction: column;
+    overflow: auto;
+}
+.toolbar hr{
+    margin: 10px auto;
+    width: 100%;
+    opacity: 0.5;
+}
+.toolbar div{
+    cursor: pointer;
+    transition: .2s ease-in-out;
+    border-radius: 10px;
+    padding: 5px;
+}
+.toolbar div:hover{
+    background-color: rgba(255,255,255,0.2);
+}
+body.light .toolbar div:hover{
+    background-color: rgba(0,0,0,0.2);
+}
+body.light .toolbar{
+    background-color: white;
+}
+body.light .toolbar img{
+    filter: brightness(0);
+}
+
+.sidebar{
+    border-left: 1px solid #404040;
+    background-color: #171F29;
+    padding: 10px;
+    color: rgba(255,255,255,0.5);
+    width: 225px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+body.light .sidebar{
+    background-color: white;
+    color: rgba(0,0,0,0.5);
+}
+.sidebar .title{
+    font-weight: bold;
+    border-left: 2px solid orange;
+    padding-left: 10px;
+}
+.sidebar section{
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+.colors{
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+.color{
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    border: 2px solid #404040;
+    background-color: black;
+}
+.sidebar section input[type=color]{
+    width: 100%;
+    background-color: #171F29;border: 1px solid #404040;
+}
+.team-roster .tabs{
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+.tabs > label{flex:1}
+.tabs > label > div{
+    text-align: center;
+    padding: 7px 10px;
+    border: 1px solid #404040;
+    border-radius: 5px;
+    font-size: 12px;
+    cursor: pointer;
+    color: white;
+}
+body.light .tabs > label > div{
+    color: black;
+}
+
+#home:checked ~ .tabs .home-tab,
+#away:checked ~ .tabs .away-tab{
+    background-color: orange;
+}
+.canvas-area{
+    display: flex;
+    position: relative;
+    align-items: center;
+    justify-content: center;
+}
+
+svg{
+    width: 80%;
+    aspect-ratio: 3 / 2;
+    background-color: #195433;
+    color: #144e30;
+    border: 2px solid rgba(255,255,255,.5);
+    box-shadow: 0 0 50px 5px rgba(0,0,0,0.5);
+}
+body.light svg{
+    border: 2px solid rgba(0,0,0,.5);
+}
+
+.badge{
+    position: absolute;
+    background-color: #171F29;
+    color: white;
+    padding: 10px 20px;
+    margin: 20px;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.badge select{
+    padding: 5px 10px;
+}
+.badge.home {
+    top: 0;
+    left: 0;
+    color: #D4422C;
+    border-left: 3px solid #D4422C;
+}
+.badge.away{
+    right: 0;
+    top: 0;
+    text-align: right;
+    color: #236DB2;
+    border-right: 3px solid #236DB2;
+}
+.text-small{
+    font: italic 13px sans-serif;
+}
