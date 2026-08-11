@@ -143,6 +143,10 @@ body.light .sidebar{
     border-radius: 50%;
     border: 2px solid #404040;
     background-color: black;
+    cursor: pointer;
+}
+.color.selected{
+    border-color: white;
 }
 .sidebar section input[type=color]{
     width: 100%;
@@ -170,6 +174,45 @@ body.light .tabs > label > div{
 #home:checked ~ .tabs .home-tab,
 #away:checked ~ .tabs .away-tab{
     background-color: orange;
+}
+.tabcontent{
+    padding: 10px;
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    max-height: 200px;
+    overflow: auto;
+    width: 100%;
+    margin-top: 10px;
+}
+.tabcontent input{
+    width: 100%;
+    padding: 5px;
+    background-color: #0c1115;
+    border: none;
+    border-radius: 5px;
+    color: white;
+}
+body.light input{
+    background-color: #E8EAEE;
+    color: black;
+}
+body.light input{
+    background-color: #E8EAEE;
+    color: white !important;
+}
+#home:checked ~ .tabcontent.home,
+#away:checked ~ .tabcontent.away{
+    display:flex;
+}
+.card{
+    display: flex;
+    gap: 5px;
+    align-items: center;
+    color: white;
+}
+body.light .card{
+    color: black;
 }
 .canvas-area{
     display: flex;
@@ -220,3 +263,10 @@ body.light svg{
 .text-small{
     font: italic 13px sans-serif;
 }
+.text-name{
+    font: 6px sans-serif white;
+    text-align: center;
+    stroke-width: .1;
+    font-size: 8px;
+}
+

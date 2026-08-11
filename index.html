@@ -120,9 +120,9 @@
                     <option value="4-4-2">4-4-2</option>
                     <option value="4-3-3">4-3-3</option>
                     <option value="3-5-2">3-5-2</option>
-                    <option value="3-5-2">4-5-1</option>
-                    <option value="3-5-2">3-4-3</option>
-                    <option value="3-5-2">5-3-2</option>
+                    <option value="4-5-1">4-5-1</option>
+                    <option value="3-4-3">3-4-3</option>
+                    <option value="5-3-2">5-3-2</option>
                 </select>
             </div>
             <div class="badge away">
@@ -132,9 +132,9 @@
                     <option value="4-4-2">4-4-2</option>
                     <option value="4-3-3">4-3-3</option>
                     <option value="3-5-2">3-5-2</option>
-                    <option value="3-5-2">4-5-1</option>
-                    <option value="3-5-2">3-4-3</option>
-                    <option value="3-5-2">5-3-2</option>
+                    <option value="4-5-1">4-5-1</option>
+                    <option value="3-4-3">3-4-3</option>
+                    <option value="5-3-2">5-3-2</option>
                 </select>
             </div>
         </div>
@@ -143,18 +143,18 @@
             <section>
                 <div class="title">PITCH COLOR</div>
                 <div class="colors">
-                    <div class="color" data-color="#195433"></div>
-                    <div class="color" data-color="#744716"></div>
-                    <div class="color" data-color="#4142CF"></div>
+                    <div class="color pitch selected" data-color="#195433"></div>
+                    <div class="color pitch" data-color="#744716"></div>
+                    <div class="color pitch" data-color="#4142CF"></div>
                 </div>
                 <div class="selector">
-                    <input type="color">
+                    <input type="color" id="pitchColorPicker" value="#195433">
                 </div>
             </section>
             <section>
                 <div class="title">SQUAD COLORS</div>
                 <div class="colors">
-                    <div class="color home" data-color="#D4422C"></div>
+                    <div class="color home selected" data-color="#D4422C"></div>
                     <div class="color home" data-color="#DD9C10"></div>
                     <div class="color home" data-color="#7F2F9E"></div>
                 </div>
@@ -162,7 +162,7 @@
             <section>
                 <div class="title">AWAY COLORS</div>
                 <div class="colors">
-                    <div class="color away" data-color="#236DB2"></div>
+                    <div class="color away selected" data-color="#236DB2"></div>
                     <div class="color away" data-color="#F95D9A"></div>
                     <div class="color away" data-color="#0A9048"></div>
                 </div>
@@ -170,8 +170,8 @@
             <section>
                 <div class="title">GOALKEEPER COLOR</div>
                 <div class="colors">
-                    <div class="color" data-color="#FF8F13"></div>
-                    <div class="color" data-color="#1A1A1A"></div>
+                    <div class="color goalie selected" data-color="#FF8F13"></div>
+                    <div class="color goalie" data-color="#1A1A1A"></div>
                 </div>
             </section>
             <section class="team-roster">
@@ -186,6 +186,12 @@
                         <label for="away">
                             <div class="away-tab">AWAY</div>
                         </label>
+                    </div>
+                    <div class="tabcontent home">
+                        <small>No players yet. Pick a formation above</small>
+                    </div>
+                    <div class="tabcontent away">
+                        <small>No players yet. Pick a formation above</small>
                     </div>
                 </div>
             </section>
